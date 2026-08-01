@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Letter Just For You</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Dreamy Background -->
+    <div id="background"></div>
+    <!-- Floating Hearts -->
+    <div id="hearts-container"></div>
+    <!-- ================= Opening ================= -->
+    <section class="opening" id="opening">
+        <div class="envelope-container">
+            <div class="envelope" id="envelope">
+                <div class="letter-preview"></div>
+                <div class="flap"></div>
+                <div class="seal">
+                    💜
+                </div>
+            </div>
+        </div>
+        <h2>
+            A Little Letter Just For You
+        </h2>
+        <p>
+            Click the envelope, Ebeh.
+        </p>
+    </section>
+    <!-- ================= Letter ================= -->
+    <section class="letter-section hidden" id="letterSection">
+        <div class="letter">
+            <button id="closeLetter" class="close-letter">✕</button>
+            <div class="date" id="todayDate"></div>
+            <h1>Dear Love, Ebeh</h1>
+            <div class="letter-text" id="typewriter"></div>
+            <p class="signature">
+                With Love,
+                <br>
+                M
+            </p>
+            <button id="continueBtn">
+                Continue →
+            </button>
+        </div>
+    </section>
+    <!-- ================= Memories ================= -->
+    <section class="gallery hidden" id="gallery">
+        <h2>
+            Our Little Memories 📸
+        </h2>
+        <div class="photos">
+            <div class="photo">
+                <img src="images/photo1.jpeg" alt="">
+                <span>Us in 2023</span>
+            </div>
+            <div class="photo">
+                <img src="images/photo2.jpeg" alt="">
+                <span>Us in 2024</span>
+            </div>
+            <div class="photo">
+                <img src="images/photo3.jpeg" alt="">
+                <span>Us in 2025</span>
+            </div>
+            <div class="photo">
+                <img src="images/photo4.jpeg" alt="">
+                <span>Us in 2025</span>
+            </div>
+        </div>
+    </section>
+    <!-- ================= Together Since ================= -->
+    <section class="counter hidden" id="counter">
+        <h2>
+            Together Since
+        </h2>
+        <h3>
+            22 November 2022
+        </h3>
+        <div class="days" id="daysTogether">
+            0 Days
+        </div>
+    </section>
+    <!-- ================= Ending ================= -->
+    <section class="ending hidden" id="ending">
+        <button id="loveButton">
+            I Love You
+        </button>
+        <div id="loveMessage">
+            <h2>
+                Forever & Always
+            </h2>
+            <p>
+                Thank you for being my favorite person.
+                Thank you for every laugh,
+                every hug,
+                every little moment.
+                I love you more than words can say.
+            </p>
+            <h3>
+                M
+            </h3>
+        </div>
+    </section>
+    <script src="script.js"></script>
+</body>
+</html>

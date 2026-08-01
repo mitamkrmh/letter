@@ -1,0 +1,977 @@
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Patrick Hand',cursive;
+    background:linear-gradient(180deg,#F7F2FF,#F1E6FF,#ECE2FF);
+    overflow-x:hidden;
+    color:#4b3b73;
+}
+
+/* ===========================
+   DREAMY BACKGROUND
+=========================== */
+
+#background{
+    position:fixed;
+    inset:0;
+    z-index:-10;
+    overflow:hidden;
+    background:
+    radial-gradient(circle at top,#ffffff55 0%,transparent 40%),
+    linear-gradient(180deg,#F8F4FF,#EFE3FF,#E9DDFF);
+}
+
+/* Floating blur */
+
+#background::before,
+#background::after{
+    content:"";
+    position:absolute;
+    width:450px;
+    height:450px;
+    border-radius:50%;
+    filter:blur(100px);
+    opacity:.35;
+    animation:floatBlob 15s ease-in-out infinite;
+}
+
+#background::before{
+    background:#dcbcff;
+    top:-120px;
+    left:-120px;
+}
+
+#background::after{
+    background:#ffffff;
+    right:-120px;
+    bottom:-100px;
+    animation-delay:6s;
+}
+
+@keyframes floatBlob{
+
+0%{
+transform:translate(0,0);
+}
+
+50%{
+transform:translate(40px,-35px);
+}
+
+100%{
+transform:translate(0,0);
+}
+
+}
+
+/* ===========================
+   FLOATING HEARTS
+=========================== */
+
+#hearts-container{
+
+position:fixed;
+inset:0;
+pointer-events:none;
+overflow:hidden;
+z-index:2;
+
+}
+
+/* ===========================
+   OPENING
+=========================== */
+
+.opening{
+
+height:100vh;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+padding:20px;
+
+}
+
+.opening h2{
+
+font-family:'Dancing Script',cursive;
+
+font-size:55px;
+
+color:#7e57c2;
+
+margin-top:35px;
+
+}
+
+.opening p{
+
+margin-top:15px;
+
+font-size:22px;
+
+color:#7a6a97;
+
+}
+
+/* ===========================
+   ENVELOPE
+=========================== */
+
+.envelope-container{
+
+perspective:1200px;
+
+}
+
+.envelope{
+
+width:300px;
+
+height:200px;
+
+position:relative;
+
+cursor:pointer;
+
+transition:.8s;
+
+}
+
+/* belakang */
+
+.envelope::before{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+background:#D9B8FF;
+
+border-radius:10px;
+
+box-shadow:
+0 20px 45px rgba(120,90,180,.25);
+
+}
+
+/* flap */
+
+.flap{
+
+position:absolute;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+clip-path:polygon(0 0,100% 0,50% 58%);
+
+background:#c89dff;
+
+transform-origin:top;
+
+transition:1s;
+
+z-index:5;
+
+}
+
+/* surat */
+
+.letter-preview{
+
+position:absolute;
+
+left:15px;
+
+right:15px;
+
+top:20px;
+
+height:150px;
+
+background:white;
+
+border-radius:8px;
+
+transition:1s;
+
+z-index:2;
+
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+}
+
+/* seal */
+
+.seal{
+
+position:absolute;
+
+left:50%;
+
+top:45%;
+
+transform:translate(-50%,-50%);
+
+width:55px;
+
+height:55px;
+
+border-radius:50%;
+
+background:#8c63d8;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:24px;
+
+color:white;
+
+z-index:10;
+
+box-shadow:0 10px 20px rgba(0,0,0,.2);
+
+}
+
+/* OPEN */
+
+.envelope.open .flap{
+
+transform:rotateX(180deg);
+
+}
+
+.envelope.open .letter-preview{
+
+transform:translateY(-120px);
+
+}
+
+/* hover */
+
+.envelope:hover{
+
+transform:translateY(-10px);
+
+}
+
+/* sparkle */
+
+.envelope::after{
+
+content:"✨";
+
+position:absolute;
+
+right:-25px;
+
+top:-25px;
+
+font-size:28px;
+
+animation:sparkle 2s infinite;
+
+}
+
+@keyframes sparkle{
+
+0%{
+
+opacity:0;
+
+transform:scale(.5);
+
+}
+
+50%{
+
+opacity:1;
+
+transform:scale(1.2);
+
+}
+
+100%{
+
+opacity:0;
+
+transform:scale(.5);
+
+}
+
+}
+/* ===========================
+   HIDDEN
+=========================== */
+
+.hidden{
+    display:none;
+}
+
+/* ===========================
+   LETTER SECTION
+=========================== */
+
+.letter-section{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:80px 20px;
+}
+
+.letter{
+
+    width:min(760px,95%);
+    background:#fffdfd;
+    border-radius:25px;
+    padding:50px;
+    position:relative;
+
+    box-shadow:
+    0 25px 60px rgba(120,90,180,.15);
+
+    border:2px solid #efe2ff;
+
+}
+
+/* Washi Tape */
+
+.letter::before,
+.letter::after{
+
+content:"";
+
+position:absolute;
+
+width:120px;
+
+height:30px;
+
+background:rgba(220,198,255,.6);
+
+top:-15px;
+
+border-radius:8px;
+
+transform:rotate(-8deg);
+
+}
+
+.letter::before{
+
+left:35px;
+
+}
+
+.letter::after{
+
+right:35px;
+
+transform:rotate(8deg);
+
+}
+
+/* Date */
+
+.date{
+
+text-align:right;
+
+font-size:18px;
+
+color:#9c8ab9;
+
+margin-bottom:25px;
+
+}
+
+/* Title */
+
+.letter h1{
+
+font-family:'Dancing Script',cursive;
+
+font-size:54px;
+
+color:#7e57c2;
+
+margin-bottom:25px;
+
+}
+
+/* Body */
+
+.letter-text{
+
+white-space:pre-line;
+
+font-size:27px;
+
+line-height:1.9;
+
+color:#555;
+
+min-height:260px;
+
+}
+
+/* Signature */
+
+.signature{
+
+margin-top:45px;
+
+font-family:'Dancing Script',cursive;
+
+font-size:36px;
+
+text-align:right;
+
+color:#7e57c2;
+
+}
+
+/* Continue Button */
+
+#continueBtn{
+
+margin-top:45px;
+
+display:block;
+
+margin-left:auto;
+
+margin-right:auto;
+
+padding:15px 35px;
+
+border:none;
+
+border-radius:999px;
+
+background:#b892ff;
+
+color:white;
+
+font-size:20px;
+
+cursor:pointer;
+
+transition:.3s;
+
+box-shadow:0 12px 25px rgba(150,110,255,.25);
+
+}
+
+#continueBtn:hover{
+
+transform:translateY(-4px);
+
+background:#9d72f7;
+
+}
+
+/* ===========================
+   GALLERY
+=========================== */
+
+.gallery{
+
+min-height:100vh;
+
+padding:90px 20px;
+
+text-align:center;
+
+}
+
+.gallery h2{
+
+font-family:'Dancing Script',cursive;
+
+font-size:52px;
+
+color:#7e57c2;
+
+margin-bottom:60px;
+
+}
+
+/* Grid */
+
+.photos{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:40px;
+
+max-width:1100px;
+
+margin:auto;
+
+}
+
+/* Polaroid */
+
+.photo{
+
+background:white;
+
+padding:15px 15px 30px;
+
+border-radius:10px;
+
+box-shadow:0 15px 30px rgba(120,90,180,.15);
+
+transition:.35s;
+
+cursor:pointer;
+
+position:relative;
+
+}
+
+.photo:nth-child(1){
+
+transform:rotate(-5deg);
+
+}
+
+.photo:nth-child(2){
+
+transform:rotate(4deg);
+
+}
+
+.photo:nth-child(3){
+
+transform:rotate(-3deg);
+
+}
+
+.photo:nth-child(4){
+
+transform:rotate(5deg);
+
+}
+
+.photo:hover{
+
+transform:scale(1.05) rotate(0deg);
+
+}
+
+/* Image */
+
+.photo img{
+
+width:100%;
+
+height:280px;
+
+object-fit:cover;
+
+border-radius:8px;
+
+}
+
+/* Caption */
+
+.photo span{
+
+display:block;
+
+margin-top:18px;
+
+font-family:'Caveat',cursive;
+
+font-size:28px;
+
+color:#666;
+
+}
+
+/* Decorative Heart */
+
+.photo::after{
+
+content:"💜";
+
+position:absolute;
+
+top:12px;
+
+right:12px;
+
+font-size:20px;
+
+opacity:.7;
+
+}
+/* ===========================
+   TOGETHER SINCE
+=========================== */
+
+.counter{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:80px 20px;
+}
+
+.counter h2{
+    font-family:'Dancing Script',cursive;
+    font-size:55px;
+    color:#7E57C2;
+    margin-bottom:20px;
+}
+
+.counter h3{
+    font-size:28px;
+    color:#777;
+    margin-bottom:35px;
+}
+
+.days{
+
+    background:white;
+
+    padding:30px 60px;
+
+    border-radius:20px;
+
+    box-shadow:0 15px 35px rgba(126,87,194,.15);
+
+    font-size:48px;
+
+    font-family:'Caveat',cursive;
+
+    color:#7E57C2;
+
+}
+
+/* ===========================
+   ENDING
+=========================== */
+
+.ending{
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:80px 20px;
+
+}
+
+#loveButton{
+
+    padding:20px 45px;
+
+    font-size:28px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:linear-gradient(45deg,#B892FF,#8F6AE6);
+
+    transition:.35s;
+
+    box-shadow:0 15px 35px rgba(126,87,194,.3);
+
+}
+
+#loveButton:hover{
+
+transform:scale(1.08);
+
+}
+
+#loveMessage{
+
+display:none;
+
+margin-top:60px;
+
+animation:fadeIn 1.2s ease;
+
+}
+
+#loveMessage h2{
+
+font-family:'Dancing Script',cursive;
+
+font-size:60px;
+
+color:#7E57C2;
+
+margin-bottom:30px;
+
+}
+
+#loveMessage p{
+
+font-size:28px;
+
+line-height:1.9;
+
+color:#555;
+
+white-space:pre-line;
+
+}
+
+#loveMessage h3{
+
+margin-top:40px;
+
+font-family:'Dancing Script',cursive;
+
+font-size:42px;
+
+color:#7E57C2;
+
+}
+
+/* ===========================
+   FLOATING HEART
+=========================== */
+
+.floating-heart{
+
+position:fixed;
+
+font-size:28px;
+
+pointer-events:none;
+
+animation:heartFloat 4s linear forwards;
+
+z-index:999;
+
+}
+
+@keyframes heartFloat{
+
+0%{
+
+transform:translateY(0) scale(.5);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-650px) scale(1.6);
+
+opacity:0;
+
+}
+
+}
+
+/* ===========================
+   FADE
+=========================== */
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:768px){
+
+.opening h2{
+
+font-size:40px;
+
+}
+
+.envelope{
+
+width:240px;
+
+height:165px;
+
+}
+
+.letter{
+
+padding:30px;
+
+}
+
+.letter h1{
+
+font-size:42px;
+
+}
+
+.letter-text{
+
+font-size:22px;
+
+}
+
+.gallery h2{
+
+font-size:42px;
+
+}
+
+.photo img{
+
+height:220px;
+
+}
+
+.counter h2{
+
+font-size:42px;
+
+}
+
+.days{
+
+font-size:36px;
+
+padding:25px 35px;
+
+}
+
+#loveButton{
+
+font-size:22px;
+
+padding:16px 30px;
+
+}
+
+#loveMessage h2{
+
+font-size:42px;
+
+}
+
+#loveMessage p{
+
+font-size:22px;
+
+}
+
+}
+.photo.active{
+    transform: scale(1.12) rotate(0deg);
+    z-index: 100;
+    box-shadow: 0 25px 50px rgba(126,87,194,.35);
+}
+/* Close Button */
+
+.close-letter{
+
+    position:absolute;
+
+    top:20px;
+
+    left:20px;
+
+    width:40px;
+
+    height:40px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#EAD9FF;
+
+    color:#7E57C2;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.close-letter:hover{
+
+    background:#B892FF;
+
+    color:white;
+
+    transform:rotate(90deg);
+
+}
